@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Education Temple Institute – Agra</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --saffron: #E8701A;
+    --deep-red: #B8320A;
+    --gold: #F5C842;
+    --cream: #FDF6EC;
+    --dark: #1A0F00;
+    --text: #3B2000;
+    --light-gold: #FEF0C7;
+    --border: rgba(232,112,26,0.2);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(26,15,0,0.96);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 68px;
+    border-bottom: 1px solid rgba(245,200,66,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span.emoji { font-size: 1.5rem; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none; font-size: 0.88rem;
+    font-weight: 500; letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--saffron); color: #fff;
+    padding: 8px 20px; border-radius: 6px;
+    font-size: 0.85rem; font-weight: 600;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--deep-red); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1A0F00 0%, #2D1500 50%, #1A0800 100%);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding-top: 68px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(232,112,26,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(245,200,66,0.08) 0%, transparent 40%);
+  }
+  /* decorative mandala ring */
+  .hero-ring {
+    position: absolute; right: -120px; top: 50%;
+    transform: translateY(-50%);
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(245,200,66,0.12);
+    animation: spin 40s linear infinite;
+  }
+  .hero-ring::before {
+    content: '';
+    position: absolute; inset: 30px;
+    border-radius: 50%;
+    border: 1px dashed rgba(232,112,26,0.18);
+  }
+  .hero-ring::after {
+    content: '';
+    position: absolute; inset: 80px;
+    border-radius: 50%;
+    border: 1px solid rgba(245,200,66,0.1);
+  }
+  @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 5%;
+    max-width: 660px;
+    animation: fadeUp 0.9s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(245,200,66,0.1);
+    border: 1px solid rgba(245,200,66,0.3);
+    color: var(--gold);
+    padding: 6px 14px; border-radius: 50px;
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.8px; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+    display: block;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.65);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 2.2rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--saffron); color: #fff;
+    padding: 14px 32px; border-radius: 8px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; display: inline-block;
+    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 4px 20px rgba(232,112,26,0.35);
+  }
+  .btn-primary:hover { background: var(--deep-red); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid rgba(245,200,66,0.4);
+    color: var(--gold); background: transparent;
+    padding: 14px 32px; border-radius: 8px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; display: inline-block;
+    transition: background 0.2s;
+  }
+  .btn-outline:hover { background: rgba(245,200,66,0.08); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem; color: rgba(255,255,255,0.5);
+    text-transform: uppercase; letter-spacing: 0.6px;
+    margin-top: 3px;
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 90px 5%; }
+  .section-tag {
+    display: inline-block;
+    color: var(--saffron);
+    font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 1.2px; text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800; color: var(--dark);
+    line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-sub {
+    color: #7A5020;
+    font-size: 1rem; line-height: 1.7;
+    max-width: 560px;
+  }
+
+  /* ─── ABOUT ─── */
+  .about { background: var(--cream); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+    margin-top: 3rem;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-wrap img {
+    width: 100%; border-radius: 16px;
+    object-fit: cover; height: 420px;
+    display: block;
+    box-shadow: 0 20px 60px rgba(184,50,10,0.15);
+  }
+  .about-img-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--saffron);
+    color: #fff; padding: 18px 22px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(232,112,26,0.35);
+  }
+  .about-img-badge .big { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; line-height: 1; }
+  .about-img-badge .small { font-size: 0.75rem; opacity: 0.9; margin-top: 3px; }
+
+  .about-features { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .feat-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px; background: #fff;
+    border-radius: 10px; border: 1px solid var(--border);
+    transition: box-shadow 0.2s;
+  }
+  .feat-item:hover { box-shadow: 0 6px 20px rgba(232,112,26,0.1); }
+  .feat-icon {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: var(--light-gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .feat-item h4 { font-size: 0.95rem; font-weight: 600; color: var(--dark); margin-bottom: 2px; }
+  .feat-item p  { font-size: 0.82rem; color: #7A5020; line-height: 1.5; }
+
+  /* ─── COURSES ─── */
+  .courses { background: #FFF8EE; }
+  .courses-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem; }
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .course-card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+  .course-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(184,50,10,0.12); }
+  .course-img { width: 100%; height: 175px; object-fit: cover; display: block; }
+  .course-body { padding: 1.2rem; }
+  .course-tag {
+    background: var(--light-gold);
+    color: var(--saffron);
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.6px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 50px;
+    display: inline-block; margin-bottom: 0.6rem;
+  }
+  .course-body h3 { font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.4rem; }
+  .course-body p  { font-size: 0.82rem; color: #7A5020; line-height: 1.55; }
+  .course-footer {
+    padding: 0.8rem 1.2rem;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .course-footer .batch { font-size: 0.78rem; color: #9A6030; }
+  .course-footer .enroll {
+    font-size: 0.8rem; font-weight: 700;
+    color: var(--saffron); text-decoration: none;
+  }
+  .course-footer .enroll:hover { text-decoration: underline; }
+
+  /* ─── GALLERY ─── */
+  .gallery { background: var(--dark); padding: 90px 5%; }
+  .gallery .section-title { color: #fff; }
+  .gallery .section-sub   { color: rgba(255,255,255,0.5); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 200px 200px;
+    gap: 12px;
+    margin-top: 2.5rem;
+  }
+  .gallery-grid .g1 { grid-column: span 2; grid-row: span 2; }
+  .gallery-item {
+    border-radius: 10px; overflow: hidden;
+    position: relative;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: transform 0.4s;
+  }
+  .gallery-item:hover img { transform: scale(1.05); }
+  .gallery-item::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,15,0,0.4), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .gallery-item:hover::after { opacity: 1; }
+
+  /* ─── RATINGS ─── */
+  .ratings { background: var(--cream); }
+  .ratings-hero {
+    background: linear-gradient(135deg, var(--saffron), var(--deep-red));
+    border-radius: 20px;
+    padding: 3rem 3.5rem;
+    color: #fff;
+    display: flex; align-items: center; gap: 4rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+  .rating-big { font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 900; line-height: 1; }
+  .stars-row { display: flex; gap: 4px; font-size: 1.4rem; margin: 0.4rem 0; }
+  .rating-sub { opacity: 0.85; font-size: 0.9rem; }
+  .rating-bars { flex: 1; min-width: 200px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .bar-row span { font-size: 0.8rem; width: 30px; }
+  .bar-track { flex: 1; height: 6px; background: rgba(255,255,255,0.25); border-radius: 3px; }
+  .bar-fill  { height: 100%; border-radius: 3px; background: #fff; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+  .review-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.4rem;
+    transition: box-shadow 0.2s;
+  }
+  .review-card:hover { box-shadow: 0 8px 24px rgba(232,112,26,0.1); }
+  .review-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.7rem; }
+  .review-text { font-size: 0.88rem; line-height: 1.65; color: var(--text); margin-bottom: 1rem; font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 10px; }
+  .reviewer-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--light-gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700; color: var(--saffron);
+    flex-shrink: 0;
+  }
+  .reviewer-name { font-size: 0.85rem; font-weight: 600; color: var(--dark); }
+  .reviewer-date { font-size: 0.75rem; color: #9A6030; }
+
+  /* ─── FACULTY ─── */
+  .faculty { background: #FFF8EE; }
+  .faculty-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .faculty-card {
+    background: #fff;
+    border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--border); text-align: center;
+    padding-bottom: 1.4rem;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .faculty-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(184,50,10,0.1); }
+  .faculty-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+  .faculty-card h3 { font-size: 1rem; font-weight: 700; color: var(--dark); margin: 1rem 1rem 0.25rem; }
+  .faculty-card .subject { font-size: 0.82rem; color: var(--saffron); font-weight: 600; }
+  .faculty-card .exp { font-size: 0.78rem; color: #9A6030; margin-top: 0.3rem; }
+
+  /* ─── CONTACT ─── */
+  .contact { background: var(--dark); }
+  .contact .section-title { color: #fff; }
+  .contact .section-sub   { color: rgba(255,255,255,0.5); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem; margin-top: 3rem; align-items: start;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .info-item {
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .info-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(232,112,26,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .info-item h4 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.6px; color: rgba(255,255,255,0.4); margin-bottom: 3px; }
+  .info-item p  { font-size: 0.95rem; color: rgba(255,255,255,0.85); line-height: 1.5; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .contact-form input,
+  .contact-form textarea,
+  .contact-form select {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px; padding: 12px 16px;
+    color: #fff; font-size: 0.9rem; font-family: inherit;
+    outline: none; width: 100%;
+    transition: border-color 0.2s;
+  }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: rgba(255,255,255,0.35); }
+  .contact-form input:focus,
+  .contact-form textarea:focus,
+  .contact-form select:focus { border-color: var(--saffron); }
+  .contact-form textarea { resize: vertical; min-height: 100px; }
+  .contact-form select option { background: #2D1500; color: #fff; }
+  .form-submit {
+    background: var(--saffron); color: #fff;
+    border: none; padding: 14px; border-radius: 8px;
+    font-size: 0.95rem; font-weight: 700; font-family: inherit;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .form-submit:hover { background: var(--deep-red); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0E0700;
+    padding: 3rem 5% 2rem;
+    border-top: 1px solid rgba(245,200,66,0.08);
+  }
+  .footer-top {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; gap: 2rem;
+    flex-wrap: wrap; margin-bottom: 2rem;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .footer-tagline { font-size: 0.82rem; color: rgba(255,255,255,0.4); max-width: 240px; line-height: 1.6; }
+  .footer-links h5 { color: rgba(255,255,255,0.6); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 0.9rem; }
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-links a { color: rgba(255,255,255,0.45); font-size: 0.85rem; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1.2rem;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+  .footer-socials { display: flex; gap: 12px; }
+  .social-btn {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5); font-size: 0.85rem;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .social-btn:hover { background: var(--saffron); color: #fff; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid .g1 { grid-column: span 2; }
+    .hero-stats { gap: 1.5rem; }
+    nav .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-grid .g1 { grid-column: span 1; }
+    .form-row { grid-template-columns: 1fr; }
+    .ratings-hero { padding: 2rem; }
+    .rating-big { font-size: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="emoji">🏛️</span> Education Temple
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#faculty">Faculty</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Enrol Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ring"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⭐ 4.9 Rating &nbsp;·&nbsp; Agra's Top Institute</div>
+    <h1>Where Knowledge <em>Becomes Success</em></h1>
+    <p>Education Temple Institute delivers world-class coaching in a nurturing environment. Expert faculty, proven results, and personalised attention — right in the heart of Agra.</p>
+    <div class="hero-btns">
+      <a href="#courses" class="btn-primary">Explore Courses</a>
+      <a href="#contact" class="btn-outline">Free Counselling</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">165+</div><div class="stat-label">Happy Students</div></div>
+      <div><div class="stat-num">4.9★</div><div class="stat-label">Google Rating</div></div>
+      <div><div class="stat-num">10+</div><div class="stat-label">Years Experience</div></div>
+      <div><div class="stat-num">100%</div><div class="stat-label">Dedicated Faculty</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <span class="section-tag">Who We Are</span>
+  <h2 class="section-title">A Temple of Learning<br>in the City of the Taj</h2>
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&q=80" alt="Classroom at Education Temple"/>
+      <div class="about-img-badge">
+        <div class="big">4.9</div>
+        <div class="small">Google Score</div>
+      </div>
+    </div>
+    <div>
+      <p class="section-sub">Located in Prahlad Nagar, Bodla, Agra, Education Temple Institute has earned a reputation as the finest coaching centre in the area — backed by 165+ five-star reviews and a team of highly experienced faculty.</p>
+      <div class="about-features">
+        <div class="feat-item">
+          <div class="feat-icon">🎓</div>
+          <div><h4>Experienced Faculty</h4><p>All teachers bring deep subject expertise and years of classroom experience.</p></div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">📚</div>
+          <div><h4>Comprehensive Study Material</h4><p>Curated notes, practice papers, and test series designed for top scores.</p></div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🏆</div>
+          <div><h4>Proven Track Record</h4><p>Consistent results across boards, entrances, and competitive exams.</p></div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">📍</div>
+          <div><h4>Convenient Location</h4><p>Easily accessible from Bodla and surrounding areas of Agra.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses" id="courses">
+  <div class="courses-header">
+    <div>
+      <span class="section-tag">What We Offer</span>
+      <h2 class="section-title">Our Courses</h2>
+    </div>
+    <a href="#contact" class="btn-primary">View All →</a>
+  </div>
+  <div class="courses-grid">
+    <div class="course-card">
+      <img class="course-img" src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&q=80" alt="Mathematics"/>
+      <div class="course-body">
+        <span class="course-tag">Science</span>
+        <h3>Mathematics</h3>
+        <p>From basic algebra to calculus — structured batches for Class 9–12 and competitive exams.</p>
+      </div>
+      <div class="course-footer">
+        <span class="batch">Batches: Morning & Evening</span>
+        <a href="#contact" class="enroll">Enrol →</a>
+      </div>
+    </div>
+    <div class="course-card">
+      <img class="course-img" src="https://images.unsplash.com/photo-1532094349884-543559ce83e2?w=600&q=80" alt="Science"/>
+      <div class="course-body">
+        <span class="course-tag">Science</span>
+        <h3>Physics & Chemistry</h3>
+        <p>Conceptual clarity and problem-solving skills for board exams and JEE/NEET preparation.</p>
+      </div>
+      <div class="course-footer">
+        <span class="batch">Batches: Mon–Sat</span>
+        <a href="#contact" class="enroll">Enrol →</a>
+      </div>
+    </div>
+    <div class="course-card">
+      <img class="course-img" src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&q=80" alt="English"/>
+      <div class="course-body">
+        <span class="course-tag">Languages</span>
+        <h3>English Language</h3>
+        <p>Grammar, writing, and communication skills to excel in boards and competitive tests.</p>
+      </div>
+      <div class="course-footer">
+        <span class="batch">Flexible Batches</span>
+        <a href="#contact" class="enroll">Enrol →</a>
+      </div>
+    </div>
+    <div class="course-card">
+      <img class="course-img" src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=600&q=80" alt="SSC Coaching"/>
+      <div class="course-body">
+        <span class="course-tag">Competitive</span>
+        <h3>SSC / Government Exams</h3>
+        <p>Dedicated coaching for SSC CGL, CHSL, UP Police, and other government recruitment exams.</p>
+      </div>
+      <div class="course-footer">
+        <span class="batch">Weekend Batches Available</span>
+        <a href="#contact" class="enroll">Enrol →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <span class="section-tag" style="color:var(--gold)">Campus Life</span>
+  <h2 class="section-title">Inside Education Temple</h2>
+  <p class="section-sub">A vibrant learning environment that motivates every student to reach their full potential.</p>
+  <div class="gallery-grid">
+    <div class="gallery-item g1">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=80" alt="Students studying together"/>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=80" alt="Classroom"/>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80" alt="Teacher explaining"/>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=600&q=80" alt="Students writing"/>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80" alt="Library"/>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTY -->
+<section class="faculty" id="faculty">
+  <span class="section-tag">Meet the Team</span>
+  <h2 class="section-title">Our Expert Faculty</h2>
+  <p class="section-sub">Experienced educators dedicated to bringing out the best in every student.</p>
+  <div class="faculty-grid">
+    <div class="faculty-card">
+      <img src="https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?w=400&q=80" alt="Faculty Member"/>
+      <h3>Dr. Rajesh Sharma</h3>
+      <div class="subject">Mathematics</div>
+      <div class="exp">12+ Years Experience</div>
+    </div>
+    <div class="faculty-card">
+      <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Faculty Member"/>
+      <h3>Mrs. Priya Gupta</h3>
+      <div class="subject">Physics & Chemistry</div>
+      <div class="exp">9+ Years Experience</div>
+    </div>
+    <div class="faculty-card">
+      <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&q=80" alt="Faculty Member"/>
+      <h3>Mr. Arun Verma</h3>
+      <div class="subject">English & Reasoning</div>
+      <div class="exp">8+ Years Experience</div>
+    </div>
+    <div class="faculty-card">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Faculty Member"/>
+      <h3>Ms. Kavita Singh</h3>
+      <div class="subject">SSC / Govt. Exams</div>
+      <div class="exp">7+ Years Experience</div>
+    </div>
+  </div>
+</section>
+
+<!-- RATINGS & REVIEWS -->
+<section class="ratings" id="reviews">
+  <span class="section-tag">Student Feedback</span>
+  <h2 class="section-title">What Students Say</h2>
+  <div class="ratings-hero">
+    <div>
+      <div class="rating-big">4.9</div>
+      <div class="stars-row">⭐⭐⭐⭐⭐</div>
+      <div class="rating-sub">Based on 165 Google Reviews</div>
+    </div>
+    <div class="rating-bars">
+      <div class="bar-row"><span>5 ★</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></div>
+      <div class="bar-row"><span>4 ★</span><div class="bar-track"><div class="bar-fill" style="width:7%"></div></div></div>
+      <div class="bar-row"><span>3 ★</span><div class="bar-track"><div class="bar-fill" style="width:2%"></div></div></div>
+      <div class="bar-row"><span>2 ★</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div></div>
+      <div class="bar-row"><span>1 ★</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div></div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">⭐⭐⭐⭐⭐</div>
+      <p class="review-text">"It's the best coaching in the area. The teachers are so supportive and explain every concept clearly. My marks improved dramatically!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">AK</div>
+        <div><div class="reviewer-name">Aakash Kumar</div><div class="reviewer-date">March 2025</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">⭐⭐⭐⭐⭐</div>
+      <p class="review-text">"All facilities are available and the faculty's experience is outstanding. I cleared my board exams with distinction thanks to Education Temple!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">SP</div>
+        <div><div class="reviewer-name">Sunita Patel</div><div class="reviewer-date">January 2025</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">⭐⭐⭐⭐⭐</div>
+      <p class="review-text">"The best coaching in Bodla area. Study material is excellent and the test series really builds confidence before exams. Highly recommended!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">RY</div>
+        <div><div class="reviewer-name">Rahul Yadav</div><div class="reviewer-date">December 2024</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">⭐⭐⭐⭐⭐</div>
+      <p class="review-text">"Wonderful environment for learning. Teachers give personal attention to every student. My child's performance has been amazing since joining."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">NM</div>
+        <div><div class="reviewer-name">Neha Mishra</div><div class="reviewer-date">November 2024</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">⭐⭐⭐⭐⭐</div>
+      <p class="review-text">"Great institute with great results. The faculty members are very knowledgeable and always ready to help students at any time."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">VT</div>
+        <div><div class="reviewer-name">Vikas Trivedi</div><div class="reviewer-date">October 2024</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">⭐⭐⭐⭐⭐</div>
+      <p class="review-text">"I am so glad I joined Education Temple. The systematic approach to teaching and regular tests made all the difference in my preparation."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">DG</div>
+        <div><div class="reviewer-name">Divya Gupta</div><div class="reviewer-date">September 2024</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <span class="section-tag" style="color:var(--gold)">Get In Touch</span>
+  <h2 class="section-title">Admissions Open</h2>
+  <p class="section-sub">Fill in the form or call us directly. Our counsellors will guide you to the right course.</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div><h4>Address</h4><p>Prahlad Nagar, Bodla,<br>Agra, Uttar Pradesh – 282010</p></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div><h4>Phone</h4><p>079060 76302</p></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div><h4>Hours</h4><p>Open Daily · Closes 8:00 PM</p></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">⭐</div>
+        <div><h4>Rating</h4><p>4.9 / 5.0 on Google<br>(165 Reviews)</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="contact-form">
+        <div class="form-row">
+          <input type="text" placeholder="Your Name"/>
+          <input type="tel" placeholder="Phone Number"/>
+        </div>
+        <input type="email" placeholder="Email Address"/>
+        <select>
+          <option value="" disabled selected>Select Course</option>
+          <option>Mathematics</option>
+          <option>Physics & Chemistry</option>
+          <option>English Language</option>
+          <option>SSC / Government Exams</option>
+          <option>Other</option>
+        </select>
+        <textarea placeholder="Your message or any questions..."></textarea>
+        <button class="form-submit" onclick="alert('Thank you! We will contact you shortly.')">Send Enquiry</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">🏛️ Education Temple Institute</div>
+      <p class="footer-tagline">Agra's most trusted coaching centre — nurturing brilliance since day one.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#faculty">Faculty</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h5>Courses</h5>
+      <ul>
+        <li><a href="#courses">Mathematics</a></li>
+        <li><a href="#courses">Physics & Chemistry</a></li>
+        <li><a href="#courses">English Language</a></li>
+        <li><a href="#courses">SSC / Govt. Exams</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:07906076302">079060 76302</a></li>
+        <li><a href="#contact">Send Enquiry</a></li>
+        <li><a href="#gallery">Campus Gallery</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Education Temple Institute, Agra. All rights reserved.</p>
+    <div class="footer-socials">
+      <a class="social-btn" href="#" title="Facebook">f</a>
+      <a class="social-btn" href="#" title="Instagram">ig</a>
+      <a class="social-btn" href="#" title="WhatsApp">wa</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
